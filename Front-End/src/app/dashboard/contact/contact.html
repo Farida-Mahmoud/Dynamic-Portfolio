@@ -1,0 +1,43 @@
+<div class="container mt-4">
+  <h2 class="mb-4"> Contact Messages</h2>
+
+  <!-- Messages List -->
+  <table class="table table-striped table-bordered">
+    <thead class="table-dark">
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Subject</th>
+        <th>Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let msg of messages">
+        <td>{{ msg.name }}</td>
+        <td>{{ msg.email }}</td>
+        <td>{{ msg.subject }}</td>
+        <td>{{ msg.createdAt | date:'short' }}</td>
+        <td>
+          <button class="btn btn-sm btn-info me-2" (click)="viewMessage(msg._id)">View</button>
+          <button class="btn btn-sm btn-danger" (click)="deleteMessage(msg._id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Message Details -->
+  <div *ngIf="selectedMessage" class="card mt-4 shadow">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="mb-0"> Message Details</h5>
+      <button class="btn btn-sm btn-secondary" (click)="clearSelected()">Close</button>
+    </div>
+    <div class="card-body">
+      <p><b>Name:</b> {{ selectedMessage.name }}</p>
+      <p><b>Email:</b> {{ selectedMessage.email }}</p>
+      <p><b>Subject:</b> {{ selectedMessage.subject }}</p>
+      <p><b>Message:</b></p>
+      <p class="border p-2">{{ selectedMessage.message }}</p>
+    </div>
+  </div>
+</div>

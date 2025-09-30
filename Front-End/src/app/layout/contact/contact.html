@@ -1,0 +1,12 @@
+<div class="container mt-4">
+  <h2>Contact Me</h2>
+  <form (ngSubmit)="sendMessage()" #contactForm="ngForm">
+
+    <input type="text" [(ngModel)]="newMessage.name" name="name" placeholder="Your Name" class="form-control mb-2" required />
+    <input type="email" [(ngModel)]="newMessage.email" name="email" placeholder="Your Email" class="form-control mb-2" required />
+    <input type="text" [(ngModel)]="newMessage.subject" name="subject" placeholder="Subject" class="form-control mb-2" required /> 
+    <textarea [(ngModel)]="newMessage.message" name="message" placeholder="Your Message" class="form-control mb-2" rows="5" required></textarea>
+
+    <button type="submit" class="btn btn-primary">Send</button>
+  </form>
+</div>

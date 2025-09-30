@@ -1,0 +1,56 @@
+<div class="container my-5 d-flex justify-content-center">
+  <div class="row g-4 justify-content-center w-100" style="max-width: 1200px;">
+    
+    <!-- Loop through home to display cards if there is multiple cards-->
+    <div *ngFor="let home of home" class="col-md-6 col-lg-4 d-flex">
+      <div class="card h-100 shadow-sm border-0 rounded-3 w-100 text-center">
+        
+        <!-- Profile Image -->
+        <img *ngIf="home.image" 
+             [src]="home.image" 
+             class="card-img-top" 
+             alt="{{ home.name }}" 
+             style="height:200px; object-fit:cover;">
+
+        <!-- Card Body -->
+        <div class="card-body">
+          <h5 class="card-title fw-bold">
+            {{ home.name }}
+            <small *ngIf="home.title" class="text-muted">({{ home.title }})</small>
+          </h5>
+          <p class="card-text">{{ home.description }}</p>
+        </div>
+
+        <!-- Card Footer with Buttons -->
+        <div class="card-footer bg-white border-0 d-flex justify-content-center flex-wrap gap-2">
+          <!-- GitHub -->
+          <a *ngIf="home.links?.github" 
+             [href]="home.links.github" 
+             target="_blank" 
+             rel="noopener noreferrer"
+             class="btn btn-outline-dark btn-sm">
+            <i class="bi bi-github"></i> GitHub
+          </a>
+
+          <!-- LinkedIn -->
+          <a *ngIf="home.links?.linkedin" 
+             [href]="home.links.linkedin" 
+             target="_blank" 
+             rel="noopener noreferrer"
+             class="btn btn-outline-primary btn-sm">
+            <i class="bi bi-linkedin"></i> LinkedIn
+          </a>
+
+          <!-- CV -->
+          <a *ngIf="home.links?.cv" 
+             [href]="home.links.cv" 
+             target="_blank" 
+             rel="noopener noreferrer"
+             class="btn btn-outline-success btn-sm">
+            <i class="bi bi-file-earmark-person"></i> CV
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

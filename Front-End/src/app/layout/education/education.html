@@ -1,0 +1,19 @@
+<div class="container my-5">
+  <h2 class="mb-4">My Education</h2>
+
+  <div *ngIf="loading" class="text-center">Loading education...</div>
+  <div *ngIf="!loading && educationList.length === 0" class="text-center">No education information available.</div>
+
+  <div class="row">
+    <div *ngFor="let edu of educationList" class="col-md-6 mb-3">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{{ edu.degree }} - {{ edu.institution }}</h5>
+          <h6 class="card-subtitle mb-2 text-muted">{{ edu.startYear }} - {{ edu.endYear }}</h6>
+          <p class="card-text">{{ edu.description }}</p>
+          <p class="card-text"><small class="text-muted">{{ edu.grade }}</small></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

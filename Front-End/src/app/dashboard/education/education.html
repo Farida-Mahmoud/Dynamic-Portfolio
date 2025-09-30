@@ -1,0 +1,53 @@
+<div class="container my-4">
+  <h2 class="mb-3">Education Dashboard</h2>
+
+  <!-- Add New Education -->
+  <div class="card mb-4 p-3 bg-light">
+    <h5>Add New Education</h5>
+    <div class="row g-2">
+      <div class="col-md-4">
+        <input type="text" class="form-control" placeholder="Degree" [(ngModel)]="newEducation.degree">
+      </div>
+      <div class="col-md-4">
+        <input type="text" class="form-control" placeholder="Institution" [(ngModel)]="newEducation.institution">
+      </div>
+      <div class="col-md-2">
+        <input type="text" class="form-control" placeholder="Start Year" [(ngModel)]="newEducation.startYear">
+      </div>
+      <div class="col-md-2">
+        <input type="text" class="form-control" placeholder="End Year" [(ngModel)]="newEducation.endYear">
+      </div>
+    </div>
+    <textarea class="form-control my-2" placeholder="Description" [(ngModel)]="newEducation.description"></textarea>
+    <input type="text" class="form-control mb-2" placeholder="Grade" [(ngModel)]="newEducation.grade">
+    <button class="btn btn-primary" (click)="addEducation()">Add Education</button>
+  </div>
+
+  <!-- Education List -->
+  <div class="row">
+    <div *ngFor="let edu of educations" class="col-md-6 mb-3">
+      <div class="card h-100">
+        <div class="card-body">
+          <div *ngIf="editingEducation?._id === edu._id; else viewMode">
+            <input type="text" class="form-control mb-2" [(ngModel)]="editingEducation.degree">
+            <input type="text" class="form-control mb-2" [(ngModel)]="editingEducation.institution">
+            <input type="text" class="form-control mb-2" [(ngModel)]="editingEducation.startYear">
+            <input type="text" class="form-control mb-2" [(ngModel)]="editingEducation.endYear">
+            <textarea class="form-control mb-2" [(ngModel)]="editingEducation.description"></textarea>
+            <input type="text" class="form-control mb-2" [(ngModel)]="editingEducation.grade">
+            <button class="btn btn-success btn-sm me-2" (click)="updateEducation()">Save</button>
+            <button class="btn btn-secondary btn-sm" (click)="cancelEdit()">Cancel</button>
+          </div>
+          <ng-template #viewMode>
+            <h5>{{ edu.degree }} - {{ edu.institution }}</h5>
+            <p><strong>{{ edu.startYear }} - {{ edu.endYear }}</strong></p>
+            <p>{{ edu.description }}</p>
+            <p><em>{{ edu.grade }}</em></p>
+            <button class="btn btn-warning btn-sm me-2" (click)="startEdit(edu)">Edit</button>
+            <button class="btn btn-danger btn-sm" (click)="deleteEducation(edu._id)">Delete</button>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+<div class="container my-5">
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let project of projects">
+      <div class="card h-100 shadow-sm">
+        <!-- Project Image -->
+        <img
+          [src]="project.image || 'https://via.placeholder.com/300x200?text=No+Image'"
+          class="card-img-top"
+          alt="{{ project.title }}"
+        />
+
+        <!-- Card Body -->
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">{{ project.title }}</h5>
+          <p class="card-text text-muted">{{ project.description }}</p>
+
+          <!-- Buttons -->
+          <div class="mt-auto d-flex justify-content-between">
+            <a
+              *ngIf="project.repo"
+              [href]="project.repo"
+              target="_blank"
+              class="btn btn-dark btn-sm"
+            >
+              Repo
+            </a>
+            <a
+              *ngIf="project.live_Demo"
+              [href]="project.live_Demo"
+              target="_blank"
+              class="btn btn-primary btn-sm"
+            >
+              Live Demo
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<div class="about-admin">
+  <h2>Manage About Section</h2>
+
+  <!-- Add New About -->
+  <form (ngSubmit)="addAbout()" #aboutForm="ngForm" class="add-form">
+    <input type="text" placeholder="Title" [(ngModel)]="newAbout.title" name="title" required>
+    <textarea placeholder="Description" [(ngModel)]="newAbout.description" name="description" required></textarea>
+    <button type="submit" class="btn-add">Add About</button>
+  </form>
+
+  <hr>
+
+  <!-- List of About Entries -->
+  <ul class="about-list">
+    <li *ngFor="let about of abouts" class="about-item">
+      <!-- Editing  -->
+      <div *ngIf="editingAbout && editingAbout._id === about._id; else viewMode" class="edit-mode">
+        <input type="text" [(ngModel)]="editingAbout.title" name="editTitle" placeholder="Title" required>
+        <textarea [(ngModel)]="editingAbout.description" name="editDescription" placeholder="Description" required></textarea>
+        <button (click)="updateAbout()" class="btn-save">Save</button>
+        <button (click)="cancelEdit()" class="btn-cancel">Cancel</button>
+      </div>
+
+      <ng-template #viewMode>
+        <h3>{{ about.title }}</h3>
+        <p>{{ about.description }}</p>
+        <button (click)="startEdit(about)" class="btn-edit">Edit</button>
+        <button (click)="deleteAbout(about._id)" class="btn-delete">Delete</button>
+      </ng-template>
+    </li>
+  </ul>
+</div>

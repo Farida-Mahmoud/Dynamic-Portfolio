@@ -1,0 +1,74 @@
+.education-admin {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 1rem;
+  background: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.education-admin h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.btn-toggle-add {
+  display: block;
+  margin: 0 auto 1rem auto;
+  padding: 0.5rem 1rem;
+  background-color: #2196F3;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.add-form input,
+.add-form textarea,
+.edit-mode input,
+.edit-mode textarea {
+  width: 100%;
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  padding: 0.5rem 1rem;
+  margin-right: 0.5rem;
+  border-radius: 5px;
+  font-size: 0.9rem;
+}
+
+.btn-add { background-color: #4CAF50; color: white; }
+.btn-edit { background-color: #2196F3; color: white; }
+.btn-save { background-color: #4CAF50; color: white; }
+.btn-cancel { background-color: #f44336; color: white; }
+.btn-delete { background-color: #f44336; color: white; }
+
+.education-list {
+  list-style: none;
+  padding: 0;
+}
+
+.education-item {
+  background: white;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.education-item h3 {
+  margin: 0 0 0.5rem 0;
+}
+
+.education-item p {
+  margin: 0 0 0.5rem 0;
+  color: #555;
+}

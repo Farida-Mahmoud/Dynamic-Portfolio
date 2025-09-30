@@ -1,0 +1,81 @@
+<div class="container mt-4 home-admin">
+  <h2 class="text-center mb-4">Manage Home Sections</h2>
+
+  <!-- Toggle Add Form -->
+  <div class="text-center mb-3">
+    <button class="btn btn-primary" (click)="showAddForm = !showAddForm">
+      {{ showAddForm ? 'Close Form' : 'Add New Home Section' }}
+    </button>
+  </div>
+
+  <!-- Add Form -->
+  <div *ngIf="showAddForm" class="card shadow-sm p-3 mb-4">
+    <form (ngSubmit)="addHome()">
+      <div class="mb-2">
+        <input type="text" class="form-control" placeholder="Name" [(ngModel)]="newHome.name" name="name" required>
+      </div>
+      <div class="mb-2">
+        <input type="text" class="form-control" placeholder="Title" [(ngModel)]="newHome.title" name="title">
+      </div>
+      <div class="mb-2">
+        <textarea class="form-control" placeholder="Description" [(ngModel)]="newHome.description" name="description" required></textarea>
+      </div>
+      <div class="mb-2">
+        <input type="text" class="form-control" placeholder="Image URL" [(ngModel)]="newHome.image" name="image">
+      </div>
+      <div class="mb-2">
+        <input type="text" class="form-control" placeholder="GitHub Link" [(ngModel)]="newHome.links.github" name="github">
+      </div>
+      <div class="mb-2">
+        <input type="text" class="form-control" placeholder="LinkedIn Link" [(ngModel)]="newHome.links.linkedin" name="linkedin">
+      </div>
+      <div class="mb-2">
+        <input type="text" class="form-control" placeholder="CV Link" [(ngModel)]="newHome.links.cv" name="cv">
+      </div>
+      <div class="text-end">
+        <button type="submit" class="btn btn-success">Add Home Section</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Home List -->
+  <div *ngFor="let home of homes" class="card mb-3 shadow-sm p-3">
+    <!-- Edit Mode -->
+    <div *ngIf="editingHome && editingHome._id === home._id; else viewMode">
+      <input type="text" class="form-control mb-2" [(ngModel)]="editingHome.name" name="editName" required>
+      <input type="text" class="form-control mb-2" [(ngModel)]="editingHome.title" name="editTitle">
+      <textarea class="form-control mb-2" [(ngModel)]="editingHome.description" name="editDescription" required></textarea>
+      <input type="text" class="form-control mb-2" [(ngModel)]="editingHome.image" name="editImage">
+      <input type="text" class="form-control mb-2" [(ngModel)]="editingHome.links.github" name="editGithub">
+      <input type="text" class="form-control mb-2" [(ngModel)]="editingHome.links.linkedin" name="editLinkedin">
+      <input type="text" class="form-control mb-2" [(ngModel)]="editingHome.links.cv" name="editCv">
+      <div class="text-end">
+        <button class="btn btn-success me-2" (click)="updateHome()">Save</button>
+        <button class="btn btn-secondary" (click)="cancelEdit()">Cancel</button>
+      </div>
+    </div>
+
+    <!-- View Mode -->
+    <ng-template #viewMode>
+      <h5>{{ home.name }} <small class="text-muted">{{ home.title }}</small></h5>
+      <p>{{ home.description }}</p>
+      <p *ngIf="home.image">
+        <strong>Image:</strong>
+        <img [src]="home.image" class="img-fluid rounded" style="max-height:150px;">
+      </p>
+      <p *ngIf="home.links?.github">
+        <strong>GitHub:</strong> <a [href]="home.links.github" target="_blank">{{ home.links.github }}</a>
+      </p>
+      <p *ngIf="home.links?.linkedin">
+        <strong>LinkedIn:</strong> <a [href]="home.links.linkedin" target="_blank">{{ home.links.linkedin }}</a>
+      </p>
+      <p *ngIf="home.links?.cv">
+        <strong>CV:</strong> <a [href]="home.links.cv" target="_blank">{{ home.links.cv }}</a>
+      </p>
+      <div class="text-end">
+        <button class="btn btn-warning me-2" (click)="startEdit(home)">Edit</button>
+        <button class="btn btn-danger" (click)="deleteHome(home._id)">Delete</button>
+      </div>
+    </ng-template>
+  </div>
+</div>
